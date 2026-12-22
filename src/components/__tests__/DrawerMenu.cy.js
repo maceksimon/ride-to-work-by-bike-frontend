@@ -211,8 +211,7 @@ describe('DrawerMenu', () => {
       });
     });
 
-    // skip - dpnk.dopracenakole.fun no longer accessible, to be replaced with external URL checks on different platform
-    it.skip('renders administration item', () => {
+    it('renders administration item', () => {
       cy.dataCy(selectorDrawerMenuItem)
         .contains(i18n.global.t('drawerMenu.admin'))
         .should('be.visible')
@@ -226,21 +225,7 @@ describe('DrawerMenu', () => {
             i18n,
           ),
         )
-        .should('have.attr', 'target', '_blank')
-        .invoke('attr', 'href')
-        .then((href) => {
-          cy.request({
-            url: href,
-            failOnStatusCode: failOnStatusCode,
-            headers: { ...userAgentHeader },
-          }).then((resp) => {
-            if (resp.status === httpTooManyRequestsStatus) {
-              cy.log(httpTooManyRequestsStatusMessage);
-              return;
-            }
-            expect(resp.status).to.eq(httpSuccessfullStatus);
-          });
-        });
+        .should('have.attr', 'target', '_blank');
     });
   });
 
